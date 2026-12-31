@@ -1,0 +1,8 @@
+// Global styles for the whole app. Tailwind is loaded in tailwind.css.
+
+// Show the hand cursor on every button that can be clicked
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

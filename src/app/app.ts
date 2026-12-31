@@ -10,7 +10,7 @@ import { Tasks } from './tasks/tasks';
   // Step 2: list them here so app.html is allowed to use their tags
   imports: [RouterOutlet, Header, Footer, Tasks],
   templateUrl: './app.html',
-  styleUrl: './app.css',
+  styleUrl: './app.scss',
 })
 export class App {
   // protected (not private), because app.html needs to read it

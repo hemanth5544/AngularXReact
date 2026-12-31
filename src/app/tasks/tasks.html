@@ -1,7 +1,7 @@
-<section class="mx-auto max-w-md space-y-3 p-4">
-  <h2 class="text-xl font-bold">Tasks</h2>
+<section class="tasks">
+  <h2 class="title">Tasks</h2>
 
-  <div class="flex gap-2">
+  <div class="add-row">
     <!-- #box: template reference variable -->
     <!-- [value]: property binding, class to input -->
     <!-- (input): event binding, input to class -->
@@ -9,7 +9,7 @@
     <input
       #box
       type="text"
-      class="flex-1 rounded border px-3 py-2"
+      class="task-input"
       placeholder="What needs doing?"
       [attr.aria-label]="'New task'"
       [value]="draft()"
@@ -17,12 +17,7 @@
       (keydown.enter)="add()"
     />
 
-    <button
-      type="button"
-      class="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-40"
-      [disabled]="!draft().trim()"
-      (click)="add()"
-    >
+    <button type="button" class="add-button" [disabled]="!draft().trim()" (click)="add()">
       Add
     </button>
   </div>
@@ -31,20 +26,19 @@
   <p>{{ draft().length }} characters</p>
 
   <!-- Overview: every number comes from the tasks signal -->
-  <div class="flex justify-between rounded bg-gray-100 p-3">
+  <div class="overview">
     <span>Total tasks: {{ tasks().length }}</span>
     <span>Remaining: {{ remaining() }}</span>
     <span>Done: {{ doneCount() }}</span>
   </div>
 
   <!-- @for over a fixed list: one button per filter -->
-  <div class="flex gap-2">
+  <div class="filters">
     @for (option of filters; track option) {
       <button
         type="button"
-        class="rounded border px-3 py-1 capitalize"
-        [class.bg-blue-600]="filter() === option"
-        [class.text-white]="filter() === option"
+        class="filter-button"
+        [class.selected]="filter() === option"
         [attr.aria-pressed]="filter() === option"
         (click)="filter.set(option)"
       >
@@ -53,16 +47,16 @@
     }
   </div>
 
-  <ul class="space-y-2">
+  <ul class="task-list">
     <!-- track task.id: the id stays the same even when toggle() makes a new object -->
     @for (task of visibleTasks(); track task.id) {
       <!-- @let: a variable inside the template -->
       @let action = task.done ? 'Undo' : 'Done';
 
-      <li class="flex items-center gap-3 rounded border p-3">
-        <span class="flex-1" [class.line-through]="task.done">{{ task.name }}</span>
-        <button type="button" class="text-blue-600" (click)="toggle(task.id)">{{ action }}</button>
-        <button type="button" class="text-red-600" (click)="remove(task.id)">Delete</button>
+      <li class="task">
+        <span class="name" [class.done]="task.done">{{ task.name }}</span>
+        <button type="button" class="toggle-button" (click)="toggle(task.id)">{{ action }}</button>
+        <button type="button" class="delete-button" (click)="remove(task.id)">Delete</button>
       </li>
     } @empty {
       <li>
@@ -84,6 +78,6 @@
 
   <!-- @if: only shown when the condition is true -->
   @if (tasks().length > 0 && remaining() === 0) {
-    <p class="text-green-700">All tasks done!</p>
+    <p class="all-done">All tasks done!</p>
   }
 </section>

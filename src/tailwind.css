@@ -1,0 +1,2 @@
+/* Tailwind stays in a plain CSS file, because Tailwind 4 does not support Sass. */
+@import 'tailwindcss';

@@ -1,0 +1,104 @@
+// Variables: change a colour once, and it changes everywhere below
+$primary: #2563eb;
+$danger: #dc2626;
+$success: #15803d;
+$muted: #f3f4f6;
+$radius: 4px;
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 448px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+// Two selectors sharing the same layout
+.add-row,
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+.task-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid;
+  border-radius: $radius;
+}
+
+.add-button {
+  padding: 8px 16px;
+  border-radius: $radius;
+  background: $primary;
+  color: white;
+
+  // & is the parent selector, so this means .add-button:disabled
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.overview {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: $radius;
+  background: $muted;
+}
+
+.filter-button {
+  padding: 4px 12px;
+  border: 1px solid;
+  border-radius: $radius;
+  text-transform: capitalize;
+
+  // .filter-button.selected, switched on by [class.selected] in the HTML
+  &.selected {
+    background: $primary;
+    color: white;
+  }
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid;
+  border-radius: $radius;
+
+  // Nested: means .task .name
+  .name {
+    flex: 1;
+
+    &.done {
+      text-decoration: line-through;
+    }
+  }
+}
+
+.toggle-button {
+  color: $primary;
+}
+
+.delete-button {
+  color: $danger;
+}
+
+.all-done {
+  color: $success;
+}

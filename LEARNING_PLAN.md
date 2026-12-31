@@ -76,7 +76,7 @@ You still learn the older styles, because existing codebases use them.
 - **Question:** why can a pure pipe miss a change inside a mutated array?
 
 ### [ ] Day 7: Review and mini-project
-- **Build:** add priorities, a search box and Tailwind styling. Then rebuild `task-card` from memory in a scratch component.
+- **Build:** add priorities, a search box and SCSS styling. Then rebuild `task-card` from memory in a scratch component.
 - **Done when:** you can explain every line of `task-list`.
 
 ---

@@ -11,7 +11,7 @@ type Filter = 'all' | 'active' | 'done';
 @Component({
   imports: [],
   selector: 'app-tasks',
-  styleUrl: './tasks.css',
+  styleUrl: './tasks.scss',
   templateUrl: './tasks.html',
 })
 export class Tasks {
