@@ -1,5 +1,10 @@
-<h1>Hello, {{ title() }}</h1>
+<!-- Step 3: use each component's selector as a tag -->
+<app-header />
 
-<button (click)="title.set('new update')">Update Title</button>
+<main>
+  <h1>Hello, {{ title() }}</h1>
+  <button (click)="title.set('new update')">Update Title</button>
+  <router-outlet />
+</main>
 
-<router-outlet />
+<app-footer />
