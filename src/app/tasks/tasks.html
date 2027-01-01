@@ -50,15 +50,12 @@
   <ul class="task-list">
     <!-- track task.id: the id stays the same even when toggle() makes a new object -->
     @for (task of visibleTasks(); track task.id) {
-      <!-- @let: a variable inside the template -->
-      @let action = task.done ? 'Undo' : 'Done';
-
-      <li class="task">
-        <span class="name" [class.done]="task.done">{{ task.name }}</span>
-        <button type="button" class="toggle-button" (click)="toggle(task.id)">{{ action }}</button>
-        <button type="button" class="delete-button" (click)="remove(task.id)">Delete</button>
+      <li>
+        <!-- [task]: data goes down. (toggled), (removed): events come up -->
+        <app-task-card [task]="task" (toggled)="toggle(task.id)" (removed)="remove(task.id)" />
       </li>
-    } @empty {
+    } @empty {~
+        
       <li>
         <!-- @switch: one value, several options -->
         @switch (filter()) {

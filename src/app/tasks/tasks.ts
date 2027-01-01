@@ -1,15 +1,11 @@
 import { Component, computed, signal } from '@angular/core';
-
-interface Task {
-  id: number;
-  name: string;
-  done: boolean;
-}
+import { TaskCard } from '../task-card/task-card';
+import { Task } from '../task.model';
 
 type Filter = 'all' | 'active' | 'done';
 
 @Component({
-  imports: [],
+  imports: [TaskCard],
   selector: 'app-tasks',
   styleUrl: './tasks.scss',
   templateUrl: './tasks.html',

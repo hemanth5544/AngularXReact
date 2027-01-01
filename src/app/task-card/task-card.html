@@ -1,0 +1,10 @@
+<div class="task">
+  <!-- task is an input signal, so read it with task() -->
+  <span class="name" [class.done]="task().done">{{ task().name }}</span>
+
+  <!-- emit() sends the event to the parent -->
+  <button type="button" class="toggle-button" (click)="toggled.emit()">
+    {{ task().done ? 'Undo' : 'Done' }}
+  </button>
+  <button type="button" class="delete-button" (click)="removed.emit()">Delete</button>
+</div>

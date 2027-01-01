@@ -1,6 +1,5 @@
 // Variables: change a colour once, and it changes everywhere below
 $primary: #2563eb;
-$danger: #dc2626;
 $success: #15803d;
 $muted: #f3f4f6;
 $radius: 4px;
@@ -71,32 +70,6 @@ $radius: 4px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.task {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  border: 1px solid;
-  border-radius: $radius;
-
-  // Nested: means .task .name
-  .name {
-    flex: 1;
-
-    &.done {
-      text-decoration: line-through;
-    }
-  }
-}
-
-.toggle-button {
-  color: $primary;
-}
-
-.delete-button {
-  color: $danger;
 }
 
 .all-done {
